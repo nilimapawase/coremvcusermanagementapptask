@@ -1,10 +1,9 @@
-ARG REGISTRY=https://microsoft.com
-FROM ${REGISTRY}/dotnet/sdk:8.0 AS build
+FROM https://microsoft.com AS build
 WORKDIR /src
 COPY . .
 RUN dotnet publish CoreMvcUserManagementAppTaskUsingEF.csproj -c Release -o /app/publish
 
-FROM ${REGISTRY}/dotnet/aspnet:8.0
+FROM https://microsoft.com
 WORKDIR /app
 COPY --from=build /app/publish .
 ENV ASPNETCORE_URLS=http://+:8080
