@@ -1,0 +1,61 @@
+﻿
+@{
+    ViewData["Title"] = "ConfirmOtp";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+@* <h1>Confirm OTP</h1> *@
+
+<div class="row">
+    <div class="col-md-8"></div>
+    <div class="col-md-4">
+        @if(ViewBag.msg!=null)
+        {
+        <!-- Success Alert -->
+        <div id="dvmsg"class="alert alert-success alert-dismissible fade show">
+            <strong>Success!</strong> @ViewBag.msg
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <script>
+            setTimeout(function(){
+                    document.getElementById("dvmsg").setAttribute("hidden","hidden");
+            },3000)
+        </script>
+        }
+        @if(ViewBag.errormsg!=null)
+        {
+        <!-- Error Alert -->
+        <div id="dverrormsg" class="alert alert-danger alert-dismissible fade show">
+                <strong>Error!</strong> @ViewBag.errormsg
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+            <script>
+                setTimeout(function(){
+                        document.getElementById("dverrormsg").setAttribute("hidden","hidden");
+                },3000)
+            </script>
+        }
+       
+
+       
+
+        @using(Html.BeginForm())
+        {
+            <div class="card">
+                <div class="card-header">
+                    <h5>Confirm OTP</h5>
+                </div>
+                <div class="card-body">
+                    <label>Enter OTP</label>
+                    @* <input type="text" name="user_otp" class="form-control"/> *@
+                    @Html.TextBox("user_otp", "", new { @class = "form-control"})
+                </div>
+                <div class="card-footer">
+                    <input type="submit" value="Submit" class="btn btn-primary"/>
+                    <a href="Account/Login" class="btn btn-danger">Cancel</a>
+                </div>
+            </div>
+        }
+     </div>
+</div>
+

@@ -1,0 +1,74 @@
+﻿@model UserRegistrationModel
+
+@{
+    ViewData["Title"] = "Register";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+@* <h1>Register</h1> *@
+
+<div class="row">
+    <div class="col-md-3"></div>
+        <div class="col-md-6">
+            @using(Html.BeginForm("Register","Account",FormMethod.Post, new {@enctype="multipart/form-data"}))
+            {
+                <div class="card">
+                    <div class="card-header">
+                        <h5>User Registration</h5>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label>User Name</label>
+                                    @Html.TextBoxFor(e => e.UserName, new { @class = "form-control" })
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label>Gender</label><br/>
+                                    @Html.RadioButtonFor(e => e.Gender, "Male")<span>Male</span>&nbsp;
+                                    @Html.RadioButtonFor(e => e.Gender, "Female")<span>Female</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label>Birth Date</label>
+                                    @Html.TextBoxFor(e => e.BirthDate, new {@type="date", @class = "form-control" })
+                                </div>
+                            </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label>Email Address</label>
+                                @Html.TextBoxFor(e => e.EmailAddress, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label>Mobile Number</label>
+                                @Html.TextBoxFor(e => e.MobileNumber, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label>Profile Photo</label>
+                                <input type="file" name="Photo" class="form-control" />
+                            </div>
+                        </div>
+
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                    <input type="submit" value="Register" class="btn btn-primary" />
+                    </div>
+                </div>
+            }
+            <p class="mt-2">
+            @* style="text-decoration:none" used for removinf underline from blue link word. *@
+                Already registered? <a href="/Account/Login" style="text-decoration:none">Click Here </a>to login
+            </p>
+        </div>
+</div>
+

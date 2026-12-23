@@ -1,0 +1,76 @@
+﻿Scaffold-DbContext "Server=LAPTOP-0U87C844;Database=UserTaskDb;Trusted_Connection=True;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models -Tables tblusers -force
+
+
+User Management App
+
+Register
+Login
+Profile=> View, Update
+Change Profile Photo
+Change Password
+Forgot Password
+--------------------------------------------------
+Registration
+send mail to the user otp for email confirmation.
+redirect to confirm otp page and check otp, success otp then user register successfully if otp not matched then registration failed.
+after successfull registration send mail of registered mailid(username) and password.
+
+password system generated.
+------------------------------------------------------------
+open sql server=>DB First Approch
+---------------------------------------------------------
+
+create database UserTaskDb;
+
+use UserTaskDb;
+
+create table tblusers
+(
+UserId int identity primary key,
+UserName varchar(50) not null,
+Gender varchar(10),
+BirthDate Date not null,
+EmailAddress varchar(100) unique not null,
+MobileNumber varchar(20) unique not null,
+Password varchar(100),
+ProfilePhoto varchar(100)
+)
+
+
+select * from tblusers;
+
+---------------------------------------------------
+install packages
+
+runtime compilation, design,tools, sql server, mailkit from smtp , mailkit not from net mail
+--------------------------------------------------------
+scaffold command:
+Scaffold-DbContext "Server=LAPTOP-0U87C844;Database=UserTaskDb;Trusted_Connection=True;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models -Tables tblusers -force
+
+-----------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

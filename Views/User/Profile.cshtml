@@ -1,0 +1,82 @@
+﻿@model UserRegistrationModel 
+@{
+    ViewData["Title"] = "Profile";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+
+@* <div class="d-flex justify-content-center"> *@
+@*     <div class="col-md-6"> *@
+
+@*         <div class="card shadow"> *@
+@*             <div class="card-header text-center bg-primary text-white"> *@
+@*                 <h5>User Profile</h5> *@
+@*             </div> *@
+
+@*             <div class="card-body text-center"> *@
+
+@*                 @if (Model != null && !string.IsNullOrEmpty(Model.ProfilePhoto)) *@
+@*                 { *@
+@*                     <img src="~/Users/@Model.ProfilePhoto" *@
+@*                          class="rounded-circle mb-3" *@
+@*                          width="120" height="120" /> *@
+@*                 } *@
+@*                 else *@
+@*                 { *@
+@*                     <img src="https://via.placeholder.com/120" *@
+@*                          class="rounded-circle mb-3" /> *@
+@*                 } *@
+
+@*                 <hr /> *@
+
+@*                 <div class="text-start"> *@
+@*                     <p><strong>User Name:</strong> @Model?.UserName</p> *@
+@*                     <p><strong>Gender:</strong> @Model?.Gender</p> *@
+@*                     <p><strong>Birth Date:</strong> @Model?.BirthDate</p> *@
+@*                     <p><strong>Email:</strong> @Model?.EmailAddress</p> *@
+@*                     <p><strong>Mobile:</strong> @Model?.MobileNumber</p> *@
+@*                 </div> *@
+
+@*             </div> *@
+@*         </div> *@
+
+@*     </div> *@
+@* </div> *@
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card mt-2">
+            <h4 style="background-color:blue" class="text-center">User Profile</h4>
+            <div class="card-body text-center">
+                <div>
+                    <table style="width:100%">
+                        <tr>
+                            @* <td><div class="row" style="height:50px;width:50%"></div></td> 
+                             <td><img src="~/Users/@Model.ProfilePhoto"/></td> *@
+                             @* <img src="@Url.Content(Model.ProfilePhoto)" width="100" height="100" class="img-thumbnail"/> *@
+                             <td class="text-center"><img src="~/Users/@Model.ProfilePhoto" width="100" height="100" class="img-thumbnail rounded-circle" /></td> 
+
+                        </tr>
+                    </table>
+                    <br/>
+                    <div>
+                        <p>User Name : @Model.UserName</p>
+                    </div>
+                    <div>
+                        <p>Gender : @Model.Gender</p>
+                    </div>
+                    <div>
+                        <p>Birth Date : @Model.BirthDate</p>
+                    </div>
+                    <div>
+                        <p>Email Address : @Model.EmailAddress</p>
+                    </div>
+                    <div>
+                        <p>Mobile Number : @Model.MobileNumber</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @* <div class="col-md-4"></div> *@
+    </div>
+</div>

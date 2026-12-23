@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "ChangePhoto";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+
+            @using (Html.BeginForm("ChangePhoto", "User", FormMethod.Post, new { @enctype = "multipart/form-data" }))
+            {
+                <div class="card mt-3">
+                    <div class="card-header text-center">
+                        <h5>Change Profile Photo</h5>
+                    </div>
+
+                    <div class="card-body text-center">
+                        <label>Change photo</label>
+                        <input type="file" name="Photo" class="form-control mt-2" />
+                    </div>
+
+                    <div class="card-footer text-center">
+                        <input type="submit" value="Upload" class="btn btn-primary" />
+                    </div>
+                </div>
+            }
+
+            <h5 class="text-center text-success mt-2">@ViewBag.msg</h5>
+
+        </div>
+    </div>
+</div>

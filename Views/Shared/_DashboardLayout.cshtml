@@ -1,0 +1,28 @@
+﻿@using Microsoft.AspNetCore.Http
+@using Newtonsoft.Json
+@inject IHttpContextAccessor Accessor
+@{
+    ViewData["Title"] = "_DashboardLayout";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+    string user = Accessor.HttpContext.Session.GetString("user");
+    UserRegistrationModel u = (UserRegistrationModel)JsonConvert.DeserializeObject<UserRegistrationModel>(user);
+}
+
+<div class="mt-2">
+    <div class="row">
+        <div class="col-md-2">
+            <div class="text-center">
+                <img height="100" width="100" src="~/Users/@u.ProfilePhoto" class="img-thumbnail"/>
+            </div>
+            <h6 style="text-align:center">@u.UserName</h6>
+            <ul class="list-group p-2">
+                <li class="list-group-item"><a class="nav-link" href="/User/Profile">Profile</a></li>
+                <li class="list-group-item"><a class="nav-link" href="/User/ChangePassword">Change Password</a></li>
+                <li class="list-group-item"><a class="nav-link" href="/User/ChangePhoto">Change Profile Photo</a></li>
+            </ul>
+        </div>
+        <div class="col-md-10">
+            @RenderBody()
+        </div>
+    </div>
+</div>

@@ -1,0 +1,72 @@
+﻿@using Microsoft.AspNetCore.Http;
+@using Newtonsoft.Json;
+@inject IHttpContextAccessor Accessor;
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>User Management - @ViewData["Title"].ToString()</title>
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+    <div class="">
+        @* <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3"> *@
+        @*     <div class="container-fluid"> *@
+        @*         <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">CoreMvcUserManagementAppTaskUsingEF</a> *@
+        @*         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" *@
+        @*                 aria-expanded="false" aria-label="Toggle navigation"> *@
+        @*             <span class="navbar-toggler-icon"></span> *@
+        @*         </button> *@
+        @*         <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between"> *@
+        @*             <ul class="navbar-nav flex-grow-1"> *@
+        @*                 <li class="nav-item"> *@
+        @*                     <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a> *@
+        @*                 </li> *@
+        @*                 <li class="nav-item"> *@
+        @*                     <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a> *@
+        @*                 </li> *@
+        @*             </ul> *@
+        @*         </div> *@
+        @*     </div> *@
+        @* </nav> *@
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container-fluid">
+                <a href="#" class="navbar-brand">CIIT</a>
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse5">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse5">
+                    <div class="navbar-nav ms-auto">
+                        @if(Accessor.HttpContext.Session.GetString("user")!=null)
+                        {
+                            string user = Accessor.HttpContext.Session.GetString("user");
+                            UserRegistrationModel u = (UserRegistrationModel)JsonConvert.DeserializeObject<UserRegistrationModel>(user);
+                            <a class="nav-item nav-link">Hi @u.UserName</a>
+                            <a href="/Account/Logout" class="nav-item nav-link">Log Out</a>
+                        }
+                        else
+                        {
+                            <a href="/Account/Login" class="nav-item nav-link">Login</a>
+                            <a href="/Account/Register" class="nav-item nav-link">Register</a>
+                        }
+                    </div>
+                    @* <form class="d-flex ms-auto">
+                    <input type="text" class="form-control me-sm-2" placeholder="Search">
+                    <button type="submit" class="btn btn-outline-light">Search</button>
+                </form> *@
+                </div>
+            </div>
+        </nav>
+        </div>
+
+        <div class="container-fluid mt-3">
+            @RenderBody()
+        </div>
+
+    </body>
+</html>
